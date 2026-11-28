@@ -1,0 +1,42 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>피어 이펙트 2 · 레트로 헬릭스 v0.1 | 한글패치 보관소</title><style>
+    :root {
+      color-scheme: dark;
+      --ink:#f2f6ff; --muted:#a7b8d0; --line:#344259; --cyan:#62d6e5;
+      font-family:"Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#0a0f1d; color:var(--ink); }
+    a { color:inherit; }
+    a:focus-visible { outline:3px solid var(--cyan); outline-offset:4px; }
+    .container { width:min(1120px,calc(100% - 40px)); margin-inline:auto; }
+    .topbar { background:#0b1121; border-bottom:1px solid var(--line); }
+    .topbar .container { min-height:68px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { font-weight:850; text-decoration:none; }
+    .back,.release { color:#b5d4ff; text-underline-offset:4px; }
+    .overview {
+      display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:34px;
+      align-items:center; padding:46px 0 34px;
+    }
+    .metadata { color:var(--cyan); font-size:13px; font-weight:750; margin:0 0 12px; }
+    h1 { font-size:clamp(35px,6vw,58px); line-height:1.12; letter-spacing:-.054em; margin:0; }
+    .original { font-size:19px; color:#bdcbe0; margin:8px 0 22px; }
+    .copy,.requirements { color:var(--muted); line-height:1.78; margin:0 0 14px; }
+    .actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 17px; margin-top:22px; }
+    .download { border-radius:9px; padding:13px 16px; background:var(--cyan); color:#071a23; text-decoration:none; font-weight:850; }
+    .download:hover { background:#9af3fa; }
+    figure { margin:0; min-width:0; overflow:hidden; background:#141e2f; border:1px solid var(--line); border-radius:13px; }
+    figure a { display:block; }
+    figure a:focus-visible { outline-offset:-5px; }
+    figure img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:#0b1121; }
+    figcaption { color:#d3def0; font-size:14px; padding:11px 14px; }
+    .screens { margin:0 0 60px; }
+    h2 { font-size:25px; letter-spacing:-.035em; margin:0 0 15px; }
+    .screens-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    @media (max-width:750px) {
+      .overview { grid-template-columns:1fr; padding-top:32px; gap:24px; }
+    }
+    @media (max-width:520px) {
+      .container { width:calc(100% - 28px); }
+      .screens-grid { grid-template-columns:1fr; gap:14px; }
+    }
+  </style></head><body><header class="topbar"><div class="container"><a class="brand" href="./">한글패치 보관소</a><a class="back" href="./#fear-effect-2">목록으로 돌아가기</a></div></header><main class="container"><section class="overview"><div><p class="metadata">PS1 북미판 USA Rev 1 · 한글패치 v0.1</p><h1>피어 이펙트 2<br>레트로 헬릭스</h1><p class="original" lang="en">Fear Effect 2: Retro Helix</p><p class="copy">플레이스테이션용 피어 이펙트의 전일담입니다. 세 용병의 과거와 이들이 한 팀으로 모이게 된 특별한 사연을 따라갑니다. 아름다운 암살자 하나, 어두운 과거에 시달리는 첩보 전문가 글래스, 돈과 살인을 좇는 냉혹한 디크에 더해, 비밀을 감춘 하나의 가까운 동료 레인이 등장합니다.</p><p class="copy">모험은 혼란스러운 또 다른 현실의 홍콩에서 뉴욕의 헬스 키친, 시안의 성벽 도시와 중국 최초 황제의 잃어버린 무덤을 거쳐 불멸자들의 전설적인 섬 봉래산으로 이어집니다. 여정 끝에서 레인의 사악한 쌍둥이 자매 미스트와 마주하면, 누구를 살리고 누구를 죽일지 선택해야 합니다.</p><p class="copy">4디스크 자막 총 1,770줄과 타이틀 로고, 메인 메뉴의 새 게임·불러오기·설정·선택 안내를 한글화했습니다. 자막은 기본으로 켜져 있습니다.</p><p class="requirements">USA Rev 1 원본 BIN 4장에 같은 번호의 xdelta를 적용하세요. 각 ZIP에는 xdelta와 readme.txt 두 파일이 들어 있습니다. 원본 해시와 설치 방법은 readme.txt를 확인하세요.</p><p class="requirements">설정 내부 항목과 아이템명 등에 영어가 남아 있습니다. 퍼즐 이미지의 영문·암호 기호는 유지했습니다. 전체 완주와 진행 중 디스크 교체 검증은 남아 있는 개발판입니다.</p><div class="actions"><a class="download" href="downloads/Fear-Effect-2-Retro-Helix-Disc1-kr-v0.1.zip" download>Disc 1 패치받기</a><a class="download" href="downloads/Fear-Effect-2-Retro-Helix-Disc2-kr-v0.1.zip" download>Disc 2 패치받기</a><a class="download" href="downloads/Fear-Effect-2-Retro-Helix-Disc3-kr-v0.1.zip" download>Disc 3 패치받기</a><a class="download" href="downloads/Fear-Effect-2-Retro-Helix-Disc4-kr-v0.1.zip" download>Disc 4 패치받기</a></div></div><figure><a href="images/fear-effect-2/01-title.png"><img src="images/fear-effect-2/01-title.png" alt="한글 타이틀 화면" loading="lazy"></a><figcaption>한글 타이틀 화면</figcaption></figure></section><section class="screens"><h2>게임 스크린샷</h2><div class="screens-grid"><figure><a href="images/fear-effect-2/02-menu.png"><img src="images/fear-effect-2/02-menu.png" alt="한글 메인 메뉴" loading="lazy"></a><figcaption>한글 메인 메뉴</figcaption></figure><figure><a href="images/fear-effect-2/03-story.png"><img src="images/fear-effect-2/03-story.png" alt="오프닝 한글 자막" loading="lazy"></a><figcaption>오프닝 한글 자막</figcaption></figure><figure><a href="images/fear-effect-2/04-hana.png"><img src="images/fear-effect-2/04-hana.png" alt="하나의 대화 장면" loading="lazy"></a><figcaption>하나의 대화 장면</figcaption></figure><figure><a href="images/fear-effect-2/05-dialogue.png"><img src="images/fear-effect-2/05-dialogue.png" alt="한글 대화 자막" loading="lazy"></a><figcaption>한글 대화 자막</figcaption></figure></div></section></main></body></html>
