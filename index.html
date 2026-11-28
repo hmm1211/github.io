@@ -1613,7 +1613,7 @@
         if (hasLink(p)) {
 
 
-          const link = make("a", "download active", p.introUrl ? "소개 보기" : "패치 받기  ↗");
+          const link = make("a", "download active", p.introUrl ? "소개 보기" : "패치받기");
 
 
           link.href = p.introUrl || p.releaseUrl;
@@ -1634,7 +1634,7 @@
             link.rel = "noopener noreferrer";
 
 
-            link.setAttribute("aria-label", `${p.title} 패치 받기 (새 탭)`);
+            link.setAttribute("aria-label", `${p.title} 패치받기 (새 탭)`);
 
 
           }
@@ -1697,7 +1697,7 @@
           direct.href = p.downloadUrl;
 
 
-          direct.setAttribute("aria-label", `${p.title} ${p.version} 패치받기 ZIP 다운로드`);
+          direct.setAttribute("aria-label", `${p.title} ${p.version} 패치받기`);
 
 
           body.appendChild(direct);
