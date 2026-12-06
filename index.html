@@ -743,6 +743,20 @@
 
 
     const patches = [
+  {
+    "id": "rampage-total-destruction",
+    "title": "램페이지 토탈 디스트럭션",
+    "originalTitle": "Rampage: Total Destruction",
+    "platform": "안드로이드",
+    "version": "2026.12.06",
+    "updated": "2026-12-06",
+    "description": "미국판 PS2·Wii 원본으로 만드는 안드로이드 한글판. 괴수 40종, 댈러스, 한글 자막과 최대 4인 캠페인이 들어 있습니다.",
+    "releaseUrl": "https://github.com/hmm1211/github.io/releases/tag/rampage-total-destruction-kr-apk-maker-2026-12-06",
+    "downloadUrl": "https://github.com/hmm1211/github.io/releases/download/rampage-total-destruction-kr-apk-maker-2026-12-06/Rampage.-.Total.Destruction-kr-APK-Maker.zip",
+    "introUrl": "rampage-total-destruction.html",
+    "coverText": "RAMPAGE",
+    "color": "#e4773e"
+  },
 {
   "id": "fear-effect-2",
   "title": "피어 이펙트 2 · 레트로 헬릭스",
@@ -1436,7 +1450,7 @@
       filtersEl.replaceChildren();
 
 
-      const platforms = ["전체", "최신순", ...["PS1", "PS2", "NDS", "PSP", "드림캐스트", "새턴", "슈퍼패미컴", "패미컴", "메가드라이브", "PC"].filter(platform => patches.some(p => p.platform === platform))];
+      const platforms = ["전체", "최신순", ...["PS1", "PS2", "NDS", "PSP", "드림캐스트", "새턴", "슈퍼패미컴", "패미컴", "메가드라이브", "PC", "안드로이드"].filter(platform => patches.some(p => p.platform === platform))];
 
 
       platforms.forEach(platform => {
