@@ -56,6 +56,7 @@ h1,.original,.copy,.requirements,.patch-copy,.older { overflow-wrap:anywhere; }
 .media-dual-screen .overview > figure { max-width:258px; width:100%; justify-self:center; }
 .media-global-force .overview > figure img { aspect-ratio:4/3; object-fit:fill; }
 .media-tanto figure img { aspect-ratio:330/224; image-rendering:pixelated; }
+.media-rampage figure img { aspect-ratio:16/9; }
 @media (max-width:520px) {
   .navigation { grid-template-columns:1fr; }
 }
