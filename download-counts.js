@@ -2,7 +2,7 @@
   "use strict";
   const endpoint = "https://api.github.com/repos/hmm1211/github.io/releases";
   const cacheKey = "hmm1211/github.io:release-zip-counts:v2";
-  const ttl = 15 * 60 * 1000;
+  const ttl = 60 * 60 * 1000;
   // Last verified totals if GitHub is unavailable on a first visit.
   const fallback = {
     date: "2026-12-25",
