@@ -274,6 +274,9 @@
     .search-box input::placeholder { color:#8799b4; }
 
 
+    .count-note { font-size:12px; line-height:1.65; color:var(--muted); margin:0 0 16px; word-break:keep-all; }
+    .tags [data-count-url] { font-size:12px; font-variant-numeric:tabular-nums; }
+    .tags { align-items:center; flex-wrap:wrap; }
     .results { color:var(--muted); font-size:12px; margin-bottom:13px; }
 
 
@@ -484,6 +487,7 @@
   </style>
 
 
+  <script defer src="download-counts.js"></script>
 </head>
 
 
@@ -661,6 +665,7 @@
       <div id="result-count" class="results" aria-live="polite" aria-atomic="true"></div>
 
 
+      <p class="count-note" data-count-note></p>
       <div id="cards" class="cards"></div>
 
 
@@ -1664,7 +1669,12 @@
         tags.appendChild(make("span", "tag", "한국어 패치"));
 
 
-        tags.appendChild(make("span", hasLink(p) ? "tag tag-live" : "tag tag-demo", hasLink(p) ? "다운로드 가능" : "링크 미등록"));
+        const availability = make("span", hasLink(p) ? "tag tag-live" : "tag tag-demo", hasLink(p) ? "다운로드 가능" : "링크 미등록");
+        if (p.downloadUrl) {
+          availability.dataset.countUrl = p.downloadUrl;
+          availability.dataset.game = p.id;
+        }
+        tags.appendChild(availability);
 
 
         body.appendChild(tags);
@@ -1791,6 +1801,7 @@
 
 
       });
+      window.updateDownloadCounts?.();
 
 
     }
