@@ -1,13 +1,14 @@
 (() => {
   "use strict";
   const endpoint = "https://api.github.com/repos/hmm1211/github.io/releases";
-  const cacheKey = "hmm1211/github.io:release-zip-counts:v1";
+  const cacheKey = "hmm1211/github.io:release-zip-counts:v2";
   const ttl = 15 * 60 * 1000;
   // Last verified totals if GitHub is unavailable on a first visit.
   const fallback = {
     date: "2026-12-25",
     counts: {
-      "popn-music-portable": 81,
+      "zoids-2-heric-vs-guylos": 0,
+      "popn-music-portable": 84,
       "gekisou-tomarunner": 177,
       "lunatic-dawn-odyssey": 306,
       "suzuki-bakuhatsu": 16,
