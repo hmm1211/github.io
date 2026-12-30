@@ -119,6 +119,79 @@
     try { localStorage.setItem(cacheKey, JSON.stringify(snapshot)); } catch { /* Optional cache. */ }
   }
 
+  // The pre-form report #1 identifies Lunatic Dawn in its screenshot filename.
+  function belongsToGame(item, repo, page, game) {
+    if (item.pull_request) return false;
+    const source = item.body?.match(/^-\s*\*\*게임\*\* .+?\((https?:\/\/[^)\s]+)\)/m);
+    if (source) return source[1] === page;
+    if (repo === "hmm1211/github.io" && item.number === 1) {
+      return page.endsWith("/lunatic-dawn-odyssey.html");
+    }
+    return item.title.trim().startsWith("[" + game + "]");
+  }
+
+  async function loadReports(repo, game, signal) {
+    const page = location.origin + location.pathname;
+    const matches = new Map();
+    for (let n = 1; ; n++) {
+      const url = "https://api.github.com/repos/" + repo + "/issues?state=all&per_page=100&page=" + n;
+      const res = await fetch(url, { signal, credentials: "omit", referrerPolicy: "no-referrer" });
+      if (!res.ok) throw new Error("GitHub " + res.status);
+      const items = await res.json();
+      for (const item of items) {
+        if (belongsToGame(item, repo, page, game)) matches.set(item.number, item);
+      }
+      if (items.length < 100) return Array.from(matches.values());
+    }
+  }
+
+  function showReports(repo, game) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "game-reports";
+    dialog.setAttribute("aria-labelledby", "reports-heading");
+    dialog.innerHTML = [
+      '<header><h2 id="reports-heading">제보 목록</h2><form method="dialog"><button>닫기</button></form></header>',
+      '<p class="reports-game"></p>',
+      '<p role="status">제보를 불러오는 중입니다.</p>',
+      '<ul></ul>'
+    ].join("");
+    dialog.querySelector(".reports-game").textContent = game;
+    const status = dialog.querySelector('[role="status"]');
+    const list = dialog.querySelector("ul");
+    const controller = new AbortController();
+    dialog.addEventListener("close", () => {
+      controller.abort();
+      dialog.remove();
+    }, { once: true });
+    document.body.appendChild(dialog);
+    dialog.showModal();
+
+    const timer = setTimeout(() => controller.abort(), 15000);
+    loadReports(repo, game, controller.signal).then(items => {
+      const open = items.filter(item => item.state === "open").length;
+      status.textContent = items.length
+        ? "전체 " + items.length + "건 · 진행 중 " + open + "건 · 종료 " + (items.length - open) + "건"
+        : "아직 이 게임에 등록된 제보가 없습니다.";
+      for (const item of items) {
+        const row = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = "https://github.com/" + repo + "/issues/" + item.number;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.title = "GitHub에서 제보 보기 (새 탭)";
+        const info = document.createElement("span");
+        const active = item.state === "open";
+        info.className = active ? "is-open" : "is-closed";
+        info.textContent = (active ? "진행 중" : "종료") + " · #" + item.number + " · " + item.created_at.slice(0, 10);
+        link.append(info, item.title);
+        row.appendChild(link);
+        list.appendChild(row);
+      }
+    }).catch(() => {
+      status.textContent = "GitHub에서 제보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+    }).finally(() => clearTimeout(timer));
+  }
+
   // Build the report from the visible game and its download, even if counts are offline.
   function addIssueLink(download) {
     const heading = document.getElementById("game-title");
@@ -156,7 +229,14 @@
     report.textContent = "오류 제보";
     report.title = "GitHub에서 오류 제보하기 (새 탭)";
     report.setAttribute("aria-label", game + " 오류 제보 (GitHub, 새 탭)");
-    download.after(report);
+    const browse = document.createElement("button");
+    browse.type = "button";
+    browse.className = "browse-issues";
+    browse.textContent = "제보 목록";
+    browse.setAttribute("aria-haspopup", "dialog");
+    browse.setAttribute("aria-label", game + " 제보 목록");
+    browse.addEventListener("click", () => showReports(repo, game));
+    download.after(report, browse);
   }
 
   const link = document.querySelector(".actions .download");
