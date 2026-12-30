@@ -119,8 +119,49 @@
     try { localStorage.setItem(cacheKey, JSON.stringify(snapshot)); } catch { /* Optional cache. */ }
   }
 
+  // Build the report from the visible game and its download, even if counts are offline.
+  function addIssueLink(download) {
+    const heading = document.getElementById("game-title");
+    const release = download.href.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/releases\/download\/([^/]+)\//);
+    if (!heading || !release) return;
+
+    const [, repo, tag] = release;
+    const game = Array.from(heading.childNodes, node => node.textContent.trim()).filter(Boolean).join(" · ");
+    const metadata = document.querySelector(".metadata")?.textContent.trim() || "";
+    const version = metadata.match(/\b(?:v|beta)\d[\w.-]*$/i)?.[0]
+      || tag.match(/\d{4}-\d{2}-\d{2}$/)?.[0].replaceAll("-", ".")
+      || tag.split("-kr-").pop();
+
+    const issue = new URL("https://github.com/" + repo + "/issues/new");
+    issue.searchParams.set("title", "[" + game + "] " + version + " 오류 제보");
+    issue.searchParams.set("body", [
+      "- **게임** [" + game + "](" + location.origin + location.pathname + ")",
+      "- **패치 버전** " + version,
+      "- **실행 환경** <!-- 기기 또는 에뮬레이터 이름과 버전을 적어 주세요. -->",
+      "",
+      "### 어떤 문제가 발생했나요?",
+      "",
+      "",
+      "### 어느 장면에서 어떤 순서로 진행했나요?",
+      "",
+      "",
+      "<!-- 가능하면 스크린샷을 첨부해 주세요. 개인정보나 게임 원본 파일은 올리지 마세요. -->"
+    ].join("\n"));
+
+    const report = document.createElement("a");
+    report.className = "report-issue";
+    report.href = issue.href;
+    report.target = "_blank";
+    report.rel = "noopener noreferrer";
+    report.textContent = "오류 제보";
+    report.title = "GitHub에서 오류 제보하기 (새 탭)";
+    report.setAttribute("aria-label", game + " 오류 제보 (GitHub, 새 탭)");
+    download.after(report);
+  }
+
   const link = document.querySelector(".actions .download");
   if (link) {
+    addIssueLink(link);
     const counter = document.createElement("div");
     counter.className = "detail-count";
     counter.dataset.countUrl = link.href;

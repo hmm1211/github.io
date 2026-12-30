@@ -22,6 +22,13 @@ h1 { font-size:clamp(35px,6vw,58px); line-height:1.12; letter-spacing:-.054em; m
 .copy,.requirements { color:var(--muted); line-height:1.78; margin:0 0 14px; }
 .actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 17px; margin-top:22px; }
 .download { border-radius:9px; padding:13px 16px; background:var(--cyan); color:#071a23; text-decoration:none; font-weight:850; }
+.report-issue {
+  padding:12px 15px; border:1px solid #589ead; border-radius:9px;
+  background:#102633; color:#a3edf5; font-weight:750; text-decoration:none; white-space:nowrap;
+}
+.report-issue:hover,.report-issue:focus-visible {
+  background:#193b49; color:#e0fcff; border-color:var(--cyan);
+}
 .detail-count {
   flex:1 0 100%; display:flex; align-items:baseline; gap:5px 12px; flex-wrap:wrap;
   font-size:15px; font-weight:750; color:var(--cyan); font-variant-numeric:tabular-nums;
